@@ -18,6 +18,22 @@ Caesar and Vigenère use the 26-letter Latin alphabet. They preserve case and le
 
 The RSA lab uses small, distinct primes and raw textbook exponentiation. Its sample keys and messages are for learning. Production applications need vetted cryptographic libraries and protocol-appropriate schemes, such as RSA-OAEP for RSA encryption. Use a dedicated salted password-hashing function such as Argon2id for passwords.
 
+## Screenshots
+
+![Crypto-Lab dashboard with five learning labs and a Caesar shift example](docs/screenshots/dashboard.png)
+
+| Caesar cipher | Vigenère cipher |
+| --- | --- |
+| [![Caesar alphabet alignment and letter-by-letter shift calculations](docs/screenshots/caesar.png)](docs/screenshots/caesar.png) | [![Vigenère trace showing each keyword letter, shift, and output letter](docs/screenshots/vigenere.png)](docs/screenshots/vigenere.png) |
+
+| RSA | SHA-256 |
+| --- | --- |
+| [![Textbook RSA key calculations and square-and-multiply trace](docs/screenshots/rsa.png)](docs/screenshots/rsa.png) | [![SHA-256 trace showing UTF-8 padding and compression registers](docs/screenshots/sha256.png)](docs/screenshots/sha256.png) |
+
+| Avalanche effect | Uzbek mobile dashboard |
+| --- | --- |
+| [![Avalanche bit grid showing 124 of 256 digest bits changed](docs/screenshots/avalanche.png)](docs/screenshots/avalanche.png) | [![Crypto-Lab dashboard in Uzbek on a narrow mobile screen](docs/screenshots/mobile-uzbek.png)](docs/screenshots/mobile-uzbek.png) |
+
 ## Run locally
 
 Use Python 3.11 and run these commands from this repository:
