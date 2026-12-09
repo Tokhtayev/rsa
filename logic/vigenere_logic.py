@@ -1,34 +1,30 @@
-def generate_key(string, key):
-    key = list(key)
-    if len(string) == len(key):
-        return key
-    else:
-        for i in range(len(string) - len(key)):
-            key.append(key[i % len(key)])
-    return "".join(key)
+"""Vigenère over A–Z, preserving case and skipping other characters."""
 
-def vigenere_encrypt(string, key):
-    cipher_text = []
-    key = generate_key(string, key)
-    for i in range(len(string)):
-        if string[i].isalpha():
-            offset = 65 if string[i].isupper() else 97
-            x = (ord(string[i]) + ord(key[i].upper()) - 2 * offset) % 26
-            x += offset
-            cipher_text.append(chr(int(x)))
-        else:
-            cipher_text.append(string[i])
-    return "".join(cipher_text)
+from string import ascii_letters
 
-def vigenere_decrypt(cipher_text, key):
-    orig_text = []
-    key = generate_key(cipher_text, key)
-    for i in range(len(cipher_text)):
-        if cipher_text[i].isalpha():
-            offset = 65 if cipher_text[i].isupper() else 97
-            x = (ord(cipher_text[i]) - ord(key[i].upper()) + 26) % 26
-            x += offset
-            orig_text.append(chr(int(x)))
-        else:
-            orig_text.append(cipher_text[i])
-    return "".join(orig_text)
+from logic.classical import LetterStep, transform
+
+
+def _normalize_key(key: str) -> str:
+    if not key or any(letter not in ascii_letters for letter in key):
+        raise ValueError("The keyword must contain only letters A–Z.")
+    return key.upper()
+
+
+def generate_key(string: str, key: str) -> str:
+    """Return the repeated key aligned with the input, using spaces at skipped positions."""
+    return "".join(step.key_letter or " " for step in vigenere_trace(string, key)[1])
+
+
+def vigenere_trace(text: str, key: str, *, decrypt: bool = False) -> tuple[str, list[LetterStep]]:
+    keyword = _normalize_key(key)
+    offsets = tuple(ord(letter) - ord("A") for letter in keyword)
+    return transform(text, offsets, decrypt=decrypt, keyword=keyword)
+
+
+def vigenere_encrypt(string: str, key: str) -> str:
+    return vigenere_trace(string, key)[0]
+
+
+def vigenere_decrypt(cipher_text: str, key: str) -> str:
+    return vigenere_trace(cipher_text, key, decrypt=True)[0]
